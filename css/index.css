@@ -1,0 +1,541 @@
+/* ===== Header ===== */
+/* Stays out of the way over the hero and slides down once you have scrolled a bit. */
+#site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    background: color-mix(in srgb, var(--background) 85%, transparent);
+    box-shadow: 0 1px 0 var(--line);
+    backdrop-filter: blur(1rem) saturate(1.2);
+    opacity: 0;
+    translate: 0 -100%;
+    visibility: hidden;
+    transition:
+        translate 320ms cubic-bezier(0.4, 0, 1, 1),
+        opacity 200ms linear 120ms,
+        visibility 0s 320ms;
+}
+
+#site-header.visible {
+    opacity: 1;
+    translate: 0;
+    visibility: visible;
+    transition:
+        translate 520ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 240ms linear;
+}
+
+#site-header .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: calc(var(--page) + var(--gutter) * 2);
+    height: 4rem;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand img {
+    width: 2rem;
+    height: 2rem;
+    transition: rotate 420ms var(--spring);
+}
+
+.brand:hover img {
+    rotate: -12deg;
+}
+
+#site-header nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+
+/* ===== Hero ===== */
+/* The intro plays in order: the logo, a playhead that runs over the headline and cuts it in two, then the rest. */
+#hero {
+    --play: 550ms;
+    --cut: 1150ms;
+    --after-headline: 1300ms;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: none;
+    min-height: 100svh;
+    padding: 1.5rem 0;
+    overflow-x: clip;
+    text-align: center;
+}
+
+.hero-logo {
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: 1.5rem;
+    filter: blur(0) drop-shadow(0 1rem 2rem #0008);
+    animation: logo-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+
+    @media (max-width: 40rem) {
+        width: 5rem;
+        height: 5rem;
+    }
+}
+
+@keyframes logo-in {
+    from {
+        opacity: 0;
+        translate: 0 50svh;
+        filter: blur(1.5rem) drop-shadow(0 1rem 2rem #0000);
+    }
+}
+
+#hero h1 {
+    padding: 0 var(--gutter);
+}
+
+/* Works like a split in the app: the pieces touch until the cut, then come apart and flash in their clip color. */
+.part {
+    --clip-color: var(--clip-0);
+    --settled: var(--text);
+    --nudge: 0.1em;
+    --start: var(--play);
+    --length: 600ms;
+    --past-end: 0.22em;
+    --pace: cubic-bezier(0.4, 0, 0.9, 0.9);
+
+    display: inline-block;
+    position: relative;
+    color: var(--settled);
+    animation: come-apart 520ms var(--spring) var(--cut) backwards;
+}
+
+.part + .part {
+    --clip-color: var(--clip-1);
+    --settled: var(--muted);
+    --nudge: -0.1em;
+    --start: var(--cut);
+    --length: 420ms;
+    --past-end: 0.3em;
+    --pace: cubic-bezier(0.1, 0.25, 0.4, 1);
+}
+
+.part .text {
+    display: inline-block;
+    animation:
+        play-over var(--length) var(--pace) var(--start) backwards,
+        flash 900ms ease-out var(--cut) backwards;
+}
+
+/* The app's playhead. */
+.part::after {
+    content: "";
+    position: absolute;
+    inset-block: -0.12em -0.02em;
+    left: calc(100% + var(--past-end));
+    width: 0.2em;
+    margin-left: -0.1em;
+    background:
+        linear-gradient(var(--text) 0 0) center / 100% 0.13em no-repeat,
+        linear-gradient(var(--text) 0 0) center / 0.045em 100% no-repeat;
+    background-position: top, center;
+    clip-path: polygon(0 0, 100% 0, 100% 0.13em, calc(50% + 0.0225em) 0.21em, calc(50% + 0.0225em) 100%, calc(50% - 0.0225em) 100%, calc(50% - 0.0225em) 0.21em, 0 0.13em);
+    opacity: 0;
+    animation: playhead var(--length) var(--pace) var(--start);
+}
+
+.part + .part::after {
+    animation-name: playhead, playhead-leave;
+    animation-duration: var(--length), 260ms;
+    animation-timing-function: var(--pace), ease-out;
+    animation-delay: var(--start), calc(var(--start) + var(--length));
+}
+
+@keyframes play-over {
+    from { clip-path: inset(-0.2em 100% -0.3em 0); }
+    to { clip-path: inset(-0.2em -0.1em -0.3em 0); }
+}
+
+@keyframes come-apart {
+    from { translate: var(--nudge); }
+}
+
+@keyframes flash {
+    from { color: var(--clip-color); }
+}
+
+@keyframes playhead {
+    from {
+        left: 0;
+        opacity: 1;
+    }
+
+    to { opacity: 1; }
+}
+
+@keyframes playhead-leave {
+    from { opacity: 1; }
+}
+
+#hero-tagline {
+    margin: 1rem 0 1.5rem;
+    padding: 0 var(--gutter);
+    font-size: 1.25rem;
+    color: var(--text);
+    text-wrap: balance;
+    animation: rise 700ms var(--ease) var(--after-headline) both;
+}
+
+#hero > .button {
+    position: relative;
+    z-index: 1;
+    animation: rise 700ms var(--ease) calc(var(--after-headline) + 150ms) both;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
+
+
+/* ===== Reel ===== */
+/* js/reel.js draws the videos and their timelines on a canvas, which is what bends the row. */
+#reel {
+    --height: clamp(max(13rem, 15vw), 100svh - 37rem, 28rem);
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: calc(var(--height) + 80px);
+    margin-top: clamp(1.5rem, 6svh, 3.5rem);
+    animation: rise 900ms var(--ease) calc(var(--after-headline) + 300ms) both;
+}
+
+#reel canvas {
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+#reel video {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: var(--height);
+    opacity: 0;
+    pointer-events: none;
+}
+
+#reel .media-glow {
+    inset: 0 auto auto 0;
+    height: 100%;
+    will-change: transform;
+}
+
+
+/* ===== Intro ===== */
+#intro > p:first-child {
+    max-width: 24em;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+
+    @media (max-width: 40rem) {
+        font-size: 1.5rem;
+    }
+}
+
+#intro em {
+    font-style: normal;
+    color: var(--text);
+}
+
+.signature {
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+
+/* ===== Steps ===== */
+#steps {
+    display: grid;
+    gap: 7rem;
+
+    @media (max-width: 56rem) {
+        gap: 4rem;
+    }
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 5fr 8fr;
+    align-items: center;
+    gap: 4rem;
+
+    @media (max-width: 56rem) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.step.reverse {
+    @media (min-width: 56.01rem) {
+        grid-template-columns: 8fr 5fr;
+
+        & .step-text {
+            order: 1;
+        }
+    }
+}
+
+.step-text {
+    display: grid;
+    gap: 1rem;
+}
+
+.subtext {
+    font-size: 1rem;
+}
+
+
+/* ===== Lossless ===== */
+#lossless > p {
+    max-width: 40rem;
+    margin-top: 0.5rem;
+}
+
+.lossless-option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 0.5rem;
+}
+
+.lossless-option .toggle {
+    margin-left: auto;
+}
+
+#lossless dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    margin-top: 2rem;
+
+    @media (max-width: 40rem) {
+        grid-template-columns: 1fr;
+    }
+}
+
+#lossless dt {
+    font-weight: 600;
+}
+
+/* The line on both sides is the part of the recording that got cut off, like in the app's timeline. */
+#lossless dd {
+    --cut: 9%;
+    --start: var(--cut);
+    --end: var(--cut);
+
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    height: 3.5rem;
+    padding: 0 var(--end) 0 var(--start);
+    background:
+        linear-gradient(var(--line) 0 0) left / calc(var(--start) - 0.5rem) 3px no-repeat,
+        linear-gradient(var(--line) 0 0) right / calc(var(--end) - 0.5rem) 3px no-repeat;
+    transition: 420ms var(--ease);
+    transition-property: padding, gap, background-size;
+}
+
+#lossless dd span {
+    display: grid;
+    flex: 1;
+    align-items: center;
+    padding: 0 1.25rem;
+    overflow: hidden;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    border-radius: 0.875rem;
+}
+
+#lossless .encoded {
+    background: var(--clip-3);
+}
+
+#lossless .copied {
+    background: var(--accent);
+    transition: padding 420ms var(--ease);
+}
+
+/* The re-encoded moment around the cut. */
+#lossless .sliver {
+    flex: 0 0 0.75rem;
+    padding: 0;
+    border-radius: 0.375rem;
+    transition: flex-basis 420ms var(--ease);
+}
+
+#lossless b {
+    grid-area: 1 / 1;
+    font-weight: inherit;
+    transition:
+        opacity 160ms ease-out,
+        visibility 160ms;
+}
+
+/* Where the cut was made, once the clip has grown past it to the keyframes around it. */
+#lossless .attacut::after {
+    content: "";
+    position: absolute;
+    inset: 0 var(--cut);
+    border: dashed color-mix(in srgb, var(--ink) 55%, transparent);
+    border-width: 0 2px;
+    transition: opacity 160ms ease-out;
+}
+
+#lossless:has(:checked) .attacut {
+    --grown: 1.75rem;
+    --start: calc(var(--cut) - var(--grown));
+    --end: calc(var(--cut) - var(--grown) / 2);
+
+    gap: 0;
+}
+
+#lossless:has(:checked) .sliver {
+    flex-basis: 0;
+}
+
+#lossless:has(:checked) .copied {
+    padding-left: calc(var(--grown) + 1.25rem);
+}
+
+#lossless:has(:checked) .when-off,
+#lossless:not(:has(:checked)) .when-on,
+#lossless:not(:has(:checked)) .attacut::after {
+    visibility: hidden;
+    opacity: 0;
+}
+
+
+/* ===== Downloads ===== */
+.download-card {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    background: linear-gradient(var(--surface), oklch(from var(--accent) 0.3 calc(c * 0.4) h));
+    border-radius: var(--radius-panel);
+    box-shadow: inset 0 1px 0 var(--line);
+
+    @media (max-width: 40rem) {
+        padding: 3rem 1rem 1rem;
+    }
+}
+
+.download-icon {
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 1rem 2rem #0008);
+}
+
+.platforms {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 2rem;
+    text-align: left;
+
+    @media (max-width: 56rem) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.platform {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: color-mix(in srgb, var(--background) 60%, transparent);
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.platform.selected {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.platform h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.platform:not(.selected) .button.primary {
+    font-weight: 600;
+    color: var(--text);
+    background: var(--raised);
+}
+
+.platform:not(.selected) .button.primary:hover {
+    background: var(--hover);
+}
+
+
+/* ===== Footer ===== */
+footer {
+    width: 100%;
+    margin-top: 6rem;
+    padding: 3rem var(--gutter);
+    text-align: center;
+    border-top: 1px solid var(--line);
+}
+
+footer p {
+    font-size: 1rem;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-logo,
+    .part,
+    .part .text,
+    #hero-tagline,
+    #hero > .button,
+    #reel {
+        animation: none;
+    }
+
+    .part::after {
+        display: none;
+    }
+
+    #site-header {
+        translate: 0;
+    }
+
+    #lossless dd,
+    #lossless dd span {
+        transition: none;
+    }
+}

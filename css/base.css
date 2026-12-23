@@ -1,0 +1,169 @@
+/* Figtree, the same face the app ships. */
+@font-face {
+    font-family: "Figtree";
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("../media/fonts/figtree-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Figtree";
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("../media/fonts/figtree-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    color-scheme: dark;
+
+    /* The app's clip colors. Every gray is derived from the first one, like in the app. */
+    --clip-0: #8cc3f2;
+    --clip-1: #d2a0e3;
+    --clip-2: #94d1a8;
+    --clip-3: #ebc182;
+    --clip-4: #e89992;
+    --accent: var(--clip-0);
+
+    --steel: calc(c * 0.095) h;
+    --background: oklch(from var(--accent) 0.196 var(--steel));
+    --surface: oklch(from var(--accent) 0.244 var(--steel));
+    --raised: oklch(from var(--accent) 0.3 var(--steel));
+    --hover: oklch(from var(--accent) 0.348 var(--steel));
+    --text: oklch(from var(--accent) 0.95 calc(c * 0.04) h);
+    --muted: oklch(from var(--accent) 0.748 var(--steel));
+    --faint: oklch(from var(--accent) 0.656 var(--steel));
+    --ink: #131313;
+    --line: #ffffff17;
+
+    --edge: inset 0 1px 0 #ffffff0a, 0 1px 2px #0006;
+    --shadow: var(--edge), 0 1rem 3rem -1rem #000c;
+
+    --radius-control: 0.875rem;
+    --radius-panel: 1.25rem;
+
+    --page: 75rem;
+    --gutter: 2rem;
+    --section: 9rem;
+
+    --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+    --spring: cubic-bezier(0.34, 1.45, 0.5, 1);
+
+    @media (max-width: 40rem) {
+        --gutter: 1rem;
+        --section: 6rem;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    corner-shape: squircle;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: clip;
+    font-family: "Figtree", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 450;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--background);
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    width: 100%;
+}
+
+section {
+    width: 100%;
+    max-width: calc(var(--page) + var(--gutter) * 2);
+    margin: 0 auto;
+    padding: var(--section) var(--gutter) 0;
+}
+
+img,
+video,
+svg {
+    display: block;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+::selection {
+    color: var(--ink);
+    background: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+h2 {
+    font-size: 2rem;
+    line-height: 1.15;
+
+    @media (max-width: 40rem) {
+        font-size: 1.75rem;
+    }
+}
+
+h3 {
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+}
+
+p {
+    font-size: 1.125rem;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+a:not(.button, .brand) {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 160ms ease-out;
+}
+
+a:not(.button, .brand):hover {
+    text-decoration-color: var(--accent);
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preload" href="media/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <script src="js/download.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.3.8/dist/lenis.min.js" defer></script>
+    <script src="js/scroll.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/timeline.js" defer></script>
+    <script src="js/reel.js" defer></script>
+    <script src="/_vercel/insights/script.js" defer></script>
+
+    <title>AttaCut</title>
+    <meta name="description" content="Cut your clips, move on. A free video trimmer saves time and quality.">
+    <meta name="keywords" content="AttaCut, video trimmer, lossless cut, trim video without re-encoding, video editor, Open source, NoomStuff">
+    <meta name="theme-color" content="#11171b">
+    <link rel="canonical" href="https://attacut.noomstuff.com/">
+    <link rel="icon" href="media/icon.svg" type="image/svg+xml">
+
+    <meta property="og:title" content="AttaCut">
+    <meta property="og:description" content="Cut your clips, move on. A free video trimmer saves time and quality.">
+    <meta property="og:image" content="https://attacut.noomstuff.com/media/social-preview.png">
+    <meta property="og:url" content="https://attacut.noomstuff.com/">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AttaCut">
+    <meta name="twitter:description" content="Cut your clips, move on. A free video trimmer saves time and quality.">
+    <meta name="twitter:image" content="https://attacut.noomstuff.com/media/social-preview.png">
+    <meta name="twitter:creator" content="@NoomStuff">
+</head>
+
+<body>
+    <header id="site-header">
+        <div class="bar">
+            <a href="#" class="brand"><img src="media/icon.svg" alt="" draggable="false">AttaCut</a>
+            <nav aria-label="Site">
+                <a href="https://github.com/NoomStuff/AttaCut" target="_blank" class="button ghost"><span class="icon icon-github"></span>GitHub</a>
+                <a href="#downloads" class="button primary"><span class="icon icon-download"></span>Download</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <img class="hero-logo" src="media/icon.svg" alt="" draggable="false">
+            <h1><span class="part"><span class="text">Cut your clips,</span></span> <span class="part"><span class="text">move on.</span></span></h1>
+            <p id="hero-tagline">Trimming videos <i>can</i> be quick, easy and lossless.</p>
+            <a data-download class="button primary large"><span class="icon icon-download"></span><span class="label">Download</span></a>
+
+            <div id="reel" aria-hidden="true"></div>
+        </section>
+
+        <section id="intro">
+            <p>AttaCut is here because <em>I was tired of the slowness and quality loss</em> you get from full video editing software.</p>
+            <p class="signature">NoomStuff</p>
+        </section>
+
+        <section id="steps">
+            <article class="step">
+                <div class="step-text">
+                    <h2>Open. Trim. Save.</h2>
+                    <p>Drag the handles to trim. Split it into as many clips as you like and throw out the rest.</p>
+                    <p class="subtext">Easy to learn, fast to use.</p>
+                </div>
+                <div class="media">
+                    <img class="media-glow" src="media/app-main.webp" alt="" loading="lazy">
+                    <img class="media-card" src="media/app-main.webp" width="2400" height="1520" loading="lazy" alt="AttaCut with three clips kept from a recording" draggable="false">
+                </div>
+            </article>
+
+            <article class="step reverse">
+                <div class="step-text">
+                    <h2>Finds the cuts for you</h2>
+                    <p>AttaCut can split at every scene change, or take out silence and black frames.</p>
+                    <p class="subtext">Uncheck the ones you don't want.</p>
+                </div>
+                <div class="media">
+                    <img class="media-glow" src="media/app-detect.webp" alt="" loading="lazy">
+                    <img class="media-card" src="media/app-detect.webp" width="1480" height="1110" loading="lazy" alt="Auto detect cuts with six scene cuts found" draggable="false">
+                </div>
+            </article>
+
+            <article class="step">
+                <div class="step-text">
+                    <h2>Export with ease</h2>
+                    <p>Save each clip as a separate file or join them back together into one video.</p>
+                    <p class="subtext">Works with pretty much any video format.</p>
+                </div>
+                <div class="media">
+                    <img class="media-glow" src="media/app-export.webp" alt="" loading="lazy">
+                    <img class="media-card" src="media/app-export.webp" width="1760" height="1320" loading="lazy" alt="Exporting three named clips as separate files" draggable="false">
+                </div>
+            </article>
+        </section>
+
+        <section id="lossless">
+            <h2>Don't lose quality</h2>
+            <p>Most video editors re-encode your video, which is slow and loses quality. AttaCut copies as much as possible while keeping cuts accurate.</p>
+            <div class="lossless-option">
+                <p class="subtext">And you can cut fully losslessly too, if you want.</p>
+                <label class="toggle">Force lossless<input type="checkbox" role="switch"></label>
+            </div>
+            <dl>
+                <dt>Most editors</dt>
+                <dd><span class="encoded">Re-rendered</span></dd>
+                <dt>AttaCut</dt>
+                <dd class="attacut">
+                    <span class="encoded sliver"></span>
+                    <span class="copied"><b class="when-off">Copied</b><b class="when-on">Lossless, a bit longer than your cut</b></span>
+                </dd>
+            </dl>
+        </section>
+
+        <section id="downloads">
+            <div class="download-card">
+                <img class="download-icon" src="media/icon.svg" alt="" draggable="false">
+                <h2>Got something to cut?</h2>
+                <p>AttaCut is free, and it won't put a watermark on your video.</p>
+                <div class="platforms">
+                    <article class="platform" data-platform="windows">
+                        <h3><span class="icon icon-windows"></span>Windows</h3>
+                        <div class="button-group">
+                            <a data-file="AttaCut-windows-x64-setup.exe" class="button primary">Installer</a>
+                            <a data-file="AttaCut-windows-x64-portable.exe" class="button">Portable</a>
+                        </div>
+                    </article>
+                    <article class="platform" data-platform="macos">
+                        <h3><span class="icon icon-apple"></span>macOS</h3>
+                        <div class="button-group">
+                            <a data-file="AttaCut-macos-arm64.dmg" class="button primary">Apple Silicon</a>
+                            <a data-file="AttaCut-macos-x64.dmg" class="button">Intel</a>
+                        </div>
+                    </article>
+                    <article class="platform" data-platform="linux">
+                        <h3><span class="icon icon-linux"></span>Linux</h3>
+                        <div class="button-group">
+                            <a data-file="AttaCut-linux-x64.AppImage" class="button primary">x64</a>
+                            <a data-file="AttaCut-linux-arm64.AppImage" class="button">ARM64</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made by <a href="https://noomstuff.com" target="_blank">NoomStuff</a>. Open source under <a href="https://github.com/NoomStuff/AttaCut/blob/main/LICENSE" target="_blank">MIT</a>, PRs welcome.</p>
+    </footer>
+</body>
+
+</html>
